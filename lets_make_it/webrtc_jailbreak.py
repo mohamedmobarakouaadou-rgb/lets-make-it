@@ -15,7 +15,7 @@ from .webrtc import Go2DataChannel
 from .webrtc_payloads import WebRTCPayload, validate_bypass_payload
 from .webrtc_sdp import Go2DataChannelSDP, dds_trigger_hotkey
 
-logger = logging.getLogger("unleash_lite.webrtc_jailbreak")
+logger = logging.getLogger("lets_make_it.webrtc_jailbreak")
 
 import json
 
@@ -58,7 +58,7 @@ class WebRTCJailbreakOrchestrator:
 
         print()
         print(f"  {C}{'=' * 62}{RESET}")
-        print(f"  {C}{BOLD}  UnLeash Lite — WebRTC Jailbreak{RESET}")
+        print(f"  {C}{BOLD}  Let's Make It — WebRTC Jailbreak{RESET}")
         print(f"  {C}  Target:  {self.robot_ip}:{self.signaling_port}{RESET}")
         print(f"  {C}  Mode:    {p.name} — {p.description}{RESET}")
         print(f"  {C}  Hotkey:  {hotkey}{RESET}")
@@ -228,7 +228,7 @@ class SDPJailbreakOrchestrator:
 
         print()
         print(f"  {C}{'=' * 62}{RESET}")
-        print(f"  {C}{BOLD}  UnLeash Lite — SDP Overflow Jailbreak{RESET}")
+        print(f"  {C}{BOLD}  Let's Make It — SDP Overflow Jailbreak{RESET}")
         print(f"  {C}  Mode:      {p.name} — {p.description}{RESET}")
         print(f"  {C}  Hotkey:    {hotkey}{RESET}")
         print(f"  {C}  Signaling: DDS multicast (bypasses HTTP/port 9991){RESET}")
@@ -383,7 +383,7 @@ async def probe(robot_ip, signaling_port=9991, aes_128_key=None):
     """
     print()
     print(f"  {C}{'=' * 62}{RESET}")
-    print(f"  {C}{BOLD}  UnLeash Lite — Diagnostic Probe{RESET}")
+    print(f"  {C}{BOLD}  Let's Make It — Diagnostic Probe{RESET}")
     print(f"  {C}  Target: {robot_ip}:{signaling_port}{RESET}")
     print(f"  {C}{'=' * 62}{RESET}")
     print()

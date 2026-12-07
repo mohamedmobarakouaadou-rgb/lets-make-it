@@ -1,4 +1,4 @@
-"""Entry point: python -m unleash_lite"""
+"""Entry point: python -m lets_make_it"""
 
 import argparse
 import asyncio
@@ -41,14 +41,14 @@ def main():
 
     # Everything else is the jailbreak CLI
     parser = argparse.ArgumentParser(
-        prog="unleash-lite",
-        description="UnLeash Lite: WebRTC jailbreak for Unitree Go2",
+        prog="lets-make-it",
+        description="Let's Make It: WebRTC jailbreak for Unitree Go2",
         epilog="Subcommands:\n"
-               "  unleash-lite fetch-key --email you@example.com\n"
-               "  unleash-lite probe [--aes-key KEY] [--debug]\n"
-               "  unleash-lite trigger [--hotkey L1+Y] [--robot-ip IP]\n"
-               "  unleash-lite sdp-jailbreak <mode> [--interface-ip IP]  (benchtop only)\n"
-               "  unleash-lite serve [--port 8443] [--password SECRET]",
+               "  lets-make-it fetch-key --email you@example.com\n"
+               "  lets-make-it probe [--aes-key KEY] [--debug]\n"
+               "  lets-make-it trigger [--hotkey L1+Y] [--robot-ip IP]\n"
+               "  lets-make-it sdp-jailbreak <mode> [--interface-ip IP]  (benchtop only)\n"
+               "  lets-make-it serve [--port 8443] [--password SECRET]",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     _add_jailbreak_args(parser)
@@ -58,7 +58,7 @@ def main():
 
 def _main_fetch_key():
     parser = argparse.ArgumentParser(
-        prog="unleash-lite fetch-key",
+        prog="lets-make-it fetch-key",
         description="Fetch per-device AES-128 key from Unitree cloud "
                     "(required for firmware >= 1.1.15)",
     )
@@ -91,8 +91,8 @@ def _add_jailbreak_args(parser):
                         help="Signaling port (default: 9991)")
     parser.add_argument("--hotkey", default="L1+Y",
                         help="Controller hotkey binding (default: L1+Y)")
-    parser.add_argument("--password", default="unleash",
-                        help="Root password for ssh modes (default: unleash)")
+    parser.add_argument("--password", default="lets-make-it",
+                        help="Root password for ssh modes (default: lets-make-it)")
     parser.add_argument("--cmd",
                         help="Shell command for 'custom' mode")
     parser.add_argument("--callback-ip",
@@ -141,7 +141,7 @@ def _run_fetch_key(args):
             )
             print(f"\n  SN:  {args.sn}")
             print(f"  Key: {key}")
-            print(f"\n  Usage: python -m unleash_lite ssh --aes-key {key}")
+            print(f"\n  Usage: python -m lets_make_it ssh --aes-key {key}")
         else:
             cloud = UnitreeCloud(
                 region=args.region, device_type=args.device_type,
@@ -166,7 +166,7 @@ def _run_fetch_key(args):
 
 def _main_probe():
     parser = argparse.ArgumentParser(
-        prog="unleash-lite probe",
+        prog="lets-make-it probe",
         description="Diagnostic probe: connect to robot, upload a no-op, "
                     "dump all raw DDS responses for firmware API analysis",
     )
@@ -189,7 +189,7 @@ def _main_probe():
 
 def _main_sdp_jailbreak():
     parser = argparse.ArgumentParser(
-        prog="unleash-lite sdp-jailbreak",
+        prog="lets-make-it sdp-jailbreak",
         description="Jailbreak via SDP overflow — bypasses HTTP signaling, "
                     "AES auth, and xfkTon key entirely. Pure LAN, pre-auth.",
     )
@@ -200,8 +200,8 @@ def _main_sdp_jailbreak():
                              "(default: auto-detect or DDS_MC_INTERFACE env)")
     parser.add_argument("--hotkey", default="L1+Y",
                         help="Controller hotkey binding (default: L1+Y)")
-    parser.add_argument("--password", default="unleash",
-                        help="Root password for ssh modes (default: unleash)")
+    parser.add_argument("--password", default="lets-make-it",
+                        help="Root password for ssh modes (default: lets-make-it)")
     parser.add_argument("--cmd",
                         help="Shell command for 'custom' / 'bypass-cron' mode")
     parser.add_argument("--callback-ip",
@@ -228,7 +228,7 @@ def _main_sdp_jailbreak():
 
 def _main_trigger():
     parser = argparse.ArgumentParser(
-        prog="unleash-lite trigger",
+        prog="lets-make-it trigger",
         description="Send a fake controller button press to trigger a "
                     "previously uploaded hotkey-bound payload. Default "
                     "mode uses the WebRTC bridge (works through DDS "
@@ -557,8 +557,8 @@ def _run_jailbreak(args):
 
 def _main_serve():
     parser = argparse.ArgumentParser(
-        prog="unleash-lite serve",
-        description="Launch the UnLeash Lite web dashboard",
+        prog="lets-make-it serve",
+        description="Launch the Let's Make It web dashboard",
     )
     parser.add_argument("--host", default="0.0.0.0",
                         help="Bind address (default: 0.0.0.0)")
@@ -573,8 +573,8 @@ def _main_serve():
     if args.debug:
         logging.basicConfig(level=logging.DEBUG, format="  %(name)s: %(message)s")
 
-    from .server import UnleashServer
-    server = UnleashServer(host=args.host, port=args.port,
+    from .server import LetsMakeItServer
+    server = LetsMakeItServer(host=args.host, port=args.port,
                            password=args.password)
     server.run()
 

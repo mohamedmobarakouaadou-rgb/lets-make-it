@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "unleash-lite"
+name = "lets-make-it"
 version = "0.1.0"
 description = "WebRTC jailbreak for Unitree Go2 robots"
 readme = "README.md"
@@ -40,14 +40,14 @@ dependencies = [
 sdp = ["cyclonedds==0.10.2"]
 
 [project.scripts]
-unleash-lite = "unleash_lite.__main__:main"
+lets-make-it = "lets_make_it.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/a-bissell/UnLeash-Lite"
-Issues = "https://github.com/a-bissell/UnLeash-Lite/issues"
+Homepage = "https://github.com/a-bissell/Lets-Make-It"
+Issues = "https://github.com/a-bissell/Lets-Make-It/issues"
 
 [tool.setuptools.package-data]
-unleash_lite = ["dashboard.html"]
+lets_make_it = ["dashboard.html"]
 
 [tool.setuptools.packages.find]
-include = ["unleash_lite*"]
+include = ["lets_make_it*"]

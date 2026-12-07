@@ -1,10 +1,10 @@
-"""Web dashboard server for UnLeash Lite.
+"""Web dashboard server for Let's Make It.
 
 Serves the dashboard UI and exposes the jailbreak functionality via
 REST API + Server-Sent Events for live feed updates.
 
 Usage:
-    python -m unleash_lite serve [--host 0.0.0.0] [--port 8443] [--password SECRET]
+    python -m lets_make_it serve [--host 0.0.0.0] [--port 8443] [--password SECRET]
 """
 
 import asyncio
@@ -29,7 +29,7 @@ from .webrtc_payloads import (
     payload_sitecustomize_ssh, payload_init_ssh_persist,
 )
 
-logger = logging.getLogger("unleash_lite.server")
+logger = logging.getLogger("lets_make_it.server")
 
 DASHBOARD_HTML = Path(__file__).parent / "dashboard.html"
 
@@ -58,7 +58,7 @@ class HostInfo:
     aes_key: str = ""
 
 
-class UnleashServer:
+class LetsMakeItServer:
 
     def __init__(self, host="0.0.0.0", port=8443, password=None):
         self.host = host
@@ -395,7 +395,7 @@ class UnleashServer:
             if mode == "init-ssh":
                 resp_data["init_ssh"] = {
                     "hotkey": hotkey,
-                    "password": data.get("password", "unleash"),
+                    "password": data.get("password", "lets-make-it"),
                 }
             if mode == "init-ssh-persist":
                 resp_data["init_ssh_persist"] = {
@@ -410,7 +410,7 @@ class UnleashServer:
             })
 
     def _build_payload(self, mode, data, hotkey):
-        pw = data.get("password", "unleash")
+        pw = data.get("password", "lets-make-it")
         local_ip = _get_local_ip()
         attacker_ip = data.get("attacker_ip") or local_ip
 
@@ -615,7 +615,7 @@ class UnleashServer:
         app = self.create_app()
         print()
         print(f"  \033[1;36m{'=' * 54}\033[0m")
-        print(f"  \033[1;36m\033[1m  UnLeash Lite — Dashboard\033[0m")
+        print(f"  \033[1;36m\033[1m  Let's Make It — Dashboard\033[0m")
         print(f"  \033[1;36m  http://{self.host}:{self.port}\033[0m")
         if self.password:
             print(f"  \033[1;36m  Password: {'*' * len(self.password)}\033[0m")

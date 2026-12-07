@@ -24,7 +24,7 @@ from aiortc import (
 
 from .webrtc import _validation_response
 
-logger = logging.getLogger("unleash_lite.webrtc_sdp")
+logger = logging.getLogger("lets_make_it.webrtc_sdp")
 
 
 def build_e2_sdp(our_fingerprint_hash, our_ice_ufrag, our_ice_pwd,
@@ -187,7 +187,7 @@ def _import_cyclonedds():
     except ImportError:
         raise ImportError(
             "cyclonedds==0.10.2 is required for SDP mode.\n"
-            "Install: pip install 'unleash-lite[sdp]'  "
+            "Install: pip install 'lets-make-it[sdp]'  "
             "or: pip install cyclonedds==0.10.2")
 
 
@@ -240,7 +240,7 @@ def _init_dds(interface_ip):
     DomainParticipant = _import_cyclonedds()[0]
     dp = DomainParticipant(0)
     # Store config path for cleanup
-    dp._unleash_cfg_path = cfg.name
+    dp._lets_make_it_cfg_path = cfg.name
     return dp
 
 
@@ -296,7 +296,7 @@ def _dds_exchange(dds_json, interface_ip):
         return None
     finally:
         try:
-            os.unlink(dp._unleash_cfg_path)
+            os.unlink(dp._lets_make_it_cfg_path)
         except (OSError, AttributeError):
             pass
 
@@ -333,7 +333,7 @@ def dds_trigger_hotkey(interface_ip, hotkey="L1+Y", hold_secs=0.3):
         logger.debug("Controller trigger sent")
     finally:
         try:
-            os.unlink(dp._unleash_cfg_path)
+            os.unlink(dp._lets_make_it_cfg_path)
         except (OSError, AttributeError):
             pass
 
